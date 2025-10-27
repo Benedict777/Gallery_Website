@@ -1,0 +1,94 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    position: relative;
+}
+
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    background: url('./images/background.jpg') repeat-x;
+    background-size: cover;
+    z-index: -1;
+    filter: blur(8px) brightness(0.7); /* Xira va oqishroq qilish */
+    animation: moveBackground 30s linear infinite; /* Harakatlanish */
+}
+
+@keyframes moveBackground {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.banner {
+    width: 100%;
+    height: 200px;
+    background: url('./images/banner.jpg') no-repeat center center;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    filter: blur(0.4px);
+}
+
+.search-container {
+    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.search-container input {
+    width: 300px;
+    padding: 10px;
+    margin-right: 10px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 60px; /* Rasmlar orasidagi masofani kengaytirish */
+    row-gap: 70px; /* Rasmlar qatori orasidagi masofani kengaytirish */
+    justify-items: center;
+    width: 80%;
+}
+
+.img-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.img-container img {
+    width: 350px; /* Rasm enini oshirish */
+    height: 350px; /* Rasm bo`yini oshirish */
+    object-fit: cover;
+}
+
+.img-container a {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    text-decoration: none;
+    color: blue;
+    font-size: 24px;
+}
